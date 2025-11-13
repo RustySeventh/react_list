@@ -22,7 +22,17 @@ export default function List() {
     } }>Add </button>
     <ul>
       {tasks.map(task => (
-        <li key={task.id}>{task.name}</li>
+        <li key={task.id}>{task.name}
+        <button onClick={() => {
+          setTask(
+            tasks.filter(t => 
+              t.id !== task.id
+            )
+          );
+        }}>
+          Delete
+        </button>
+        </li>
       ))}
     </ul>
     </>
